@@ -1,0 +1,25 @@
+# Django web framework
+django>=4.2
+
+# PostgreSQL driver
+psycopg2-binary>=2.9
+
+# Environment variables
+python-dotenv>=1.0
+
+# LangChain for AI logic
+langchain>=0.1.0
+
+# OpenAI API integration
+langchain-openai>=0.1.0
+
+# Community LangChain integrations
+langchain-community>=0.0.300
+
+
+
+# CORS headers if frontend is separate
+django-cors-headers>=4.3
+
+
+
