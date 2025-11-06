@@ -38,6 +38,18 @@ def create_vector_store(pdf_path):
 def query_vector_store(question):
     """Query the stored vector database and get an AI-generated response using Groq."""
     try:
+        legal_keywords = [
+            "law", "legal", "right", "rights", "act", "section", "penalty",
+            "article", "court", "case", "crime", "justice", "constitution",
+            "rule", "punishment", "IPC", "CrPC", "evidence", "petition",
+            "contract", "agreement", "human rights", "legal advice" , "statute"
+        ]
+
+        # Check if any legal keyword is present in user question
+        if not any(word.lower() in question.lower() for word in legal_keywords):
+            return "⚖️ Please ask only legal-related questions."
+
+        
         vectordb = Chroma(persist_directory=CHROMA_DB_PATH, embedding_function=embeddings)
         retriever = vectordb.as_retriever(search_kwargs={"k": 4})
         docs = retriever.invoke(question)
@@ -68,3 +80,4 @@ def query_vector_store(question):
 
     except Exception as e:
         return f"❌ Query error: {e}"
+
